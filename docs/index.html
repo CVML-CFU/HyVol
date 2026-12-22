@@ -29,7 +29,8 @@
 </header>
 
 <section class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
     <div class="venue">WACV 2027</div>
     <h1><span class="short">HyVol:</span> Hypergraph-Regularized Gramian Volumes for Multimodal Retrieval</h1>
     <p class="authors"><b>Anindya Nag</b> &nbsp;·&nbsp; <b>Ambuj Mehrish</b> &nbsp;·&nbsp; <b>Sebastiano Vascon</b></p>
@@ -47,45 +48,39 @@
       <a class="btn" href="https://github.com/CVML-CFU/HyVol" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg> Code
       </a>
+      <a class="btn" href="https://huggingface.co/CVML-CFU/HyVol" target="_blank" rel="noopener"><span class="hf">🤗</span> Weights</a>
       <a class="btn" href="static/pdf/HyVol_WACV2027_poster.pdf" target="_blank" rel="noopener">Poster</a>
       <a class="btn" href="static/pdf/HyVol_WACV2027_slides.pdf" target="_blank" rel="noopener">Slides</a>
       <a class="btn" href="#bibtex">BibTeX</a>
     </div>
+    </div>
+    <div class="hero-kpis">
+<div class="kpis">
+      <div class="kpi"><div class="n">+8.3</div><div class="l">largest R@1 gain (MSR-VTT, video → text)</div></div>
+      <div class="kpi"><div class="n">5 / 5</div><div class="l">retrieval benchmarks improve with both backbones</div></div>
+      <div class="kpi"><div class="n">20 / 20</div><div class="l">missing-modality settings with a positive V2T gain</div></div>
+      <div class="kpi"><div class="n">0</div><div class="l">extra cost at test time (hypergraph removed)</div></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <figure class="reveal teaser">
-      <img src="static/img/hypergraph.png" alt="Clips 1 to 3 share a caption theme and are joined by two semantic hyperedges; clip 4 is unrelated and has no link. Each clip's video, audio and subtitle form a document hyperedge; clip 2 has noisy audio and clip 3 has no subtitles.">
-      <figcaption><b>HyVol in one picture.</b> Each clip's views (video, audio, subtitle) are the nodes. A <b>document hyperedge</b> joins the views of one clip; a <b>semantic hyperedge</b> joins clips whose captions are mutual top-<i>k</i> neighbours. Captions only choose the neighbours and are not nodes. A missing view simply has no node.</figcaption>
-    </figure>
-  </div>
-</section>
+
 
 <section id="abstract">
   <div class="wrap">
-    <div class="sec-head"><span class="num">§</span><h2>Abstract</h2></div>
+    <div class="sec-head"><h2>Abstract</h2></div>
     <div class="card abstract reveal">
       <p>Volume-based multimodal retrieval jointly scores a text query with a candidate's video, audio, and subtitle embeddings. While this approach captures higher-order within-candidate alignment, the score remains candidate-local, and semantically related training samples primarily serve as contrastive negatives. This work introduces Hypergraph-Regularized Gramian Volumes (<b>HyVol</b>), a training-time module that incorporates these semantic relations prior to evaluating the original volume loss. Document hyperedges connect the observed modalities of each candidate, whereas semantic hyperedges link candidates whose detached captions are mutual top-<i>k</i> neighbors. A shallow gated hypergraph network applies residual corrections to the modality embeddings. Presence masks exclude unavailable streams from message passing, and identity padding preserves the determinant of the observed Gram submatrix without feature imputation. As refinement operates on embeddings rather than scores, the same construction applies to both GRAM and HyperGRAM. We remove the hypergraph after training, leaving the backbone-only architecture, original scoring function, and retrieval cost unchanged. We train both backbones on a 150K-clip subset of VAST-27M and evaluate zero-shot performance on six benchmarks. Under the paired protocol, HyVol improves R@1 across all five retrieval benchmarks, with video-to-text gains reaching +8.3 on MSR-VTT and +7.6 on VATEX. Under missing-modality masking, the V2T margin remains positive in all experimental settings, although the T2V margin becomes slightly negative in four.</p>
     </div>
   </div>
 </section>
 
-<section style="padding-top:10px">
-  <div class="wrap">
-    <div class="kpis">
-      <div class="kpi reveal"><div class="n">+8.3</div><div class="l">largest R@1 gain<br>(MSR-VTT, video → text)</div></div>
-      <div class="kpi reveal"><div class="n">5 / 5</div><div class="l">retrieval benchmarks improve<br>with both backbones</div></div>
-      <div class="kpi reveal"><div class="n">20 / 20</div><div class="l">missing-modality settings<br>with a positive V2T gain</div></div>
-      <div class="kpi reveal"><div class="n">0</div><div class="l">extra cost at test time<br>(hypergraph removed)</div></div>
-    </div>
-  </div>
-</section>
 
-<section id="problem">
+
+<section id="problem" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2>Motivation: same event, but each clip is scored alone</h2></div>
+    <div class="sec-head"><h2>Motivation: same event, but each clip is scored alone</h2></div>
     <div class="two">
       <div class="reveal">
         <p>GRAM and HyperGRAM score a caption against all views of a clip at once. Think of each view as an arrow: if the arrows point in different directions, the volume they span is large and the alignment is weak; after training they point the same way and the volume is small.</p>
@@ -96,7 +91,7 @@
         <figcaption>After training, the views of a clip point the same way and the volume shrinks.</figcaption>
       </figure>
     </div>
-    <figure class="reveal">
+    <figure class="reveal fit">
       <img src="static/img/motivation.png" alt="One caption, a man explains how to tune a guitar, matches three clips. Clip 1 has all views, clip 2 has noisy audio, clip 3 has no subtitles. Training pushes the clips apart and each is scored alone.">
       <figcaption>Three clips show the same event with the same caption. Clip 2 has noisy audio and clip 3 has no subtitles.</figcaption>
     </figure>
@@ -109,8 +104,11 @@
 
 <section id="method">
   <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>A hypergraph used only during training</h2></div>
+    <div class="sec-head"><h2>A hypergraph used only during training</h2></div>
     <p class="lead">HyVol shares information within a clip and across related clips before the volume loss, then disappears at test time.</p>
+    <figure class="reveal fit hg">
+      <img src="static/img/hypergraph.png" alt="Clips 1 to 3 share a caption theme and are joined by two semantic hyperedges; clip 4 is unrelated and has no link. Each clip's video, audio and subtitle form a document hyperedge; clip 2 has noisy audio and clip 3 has no subtitles.">
+    </figure>
     <div class="steps">
       <div class="step reveal"><h3><span class="tag doc"></span>Document edges</h3><p>Join the observed views of one clip. Absent views are left unconnected.</p></div>
       <div class="step reveal"><h3><span class="tag sem"></span>Semantic edges</h3><p>Join clips whose detached captions are mutual top-<i>k</i> neighbours (<i>k</i> = 12).</p></div>
@@ -124,66 +122,136 @@
   </div>
 </section>
 
-<section id="results">
+<section id="results" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Zero-shot results: R@1 rises on all five retrieval benchmarks</h2></div>
+    <div class="sec-head"><h2>Zero-shot results: R@1 rises on all five retrieval benchmarks</h2></div>
     <p class="lead">Both backbones are trained on a 150K-clip subset of VAST-27M with identical encoders, data and schedule, with and without HyVol.</p>
-    <figure class="reveal">
+    <figure class="reveal fit">
       <img src="static/img/gains.png" alt="Bar charts of R@1 gains over GRAM and HyperGRAM on MSR-VTT, DiDeMo, ActivityNet, VATEX and AudioCaps; every bar is positive.">
       <figcaption>R@1 gain (points) from adding HyVol to each backbone. AudioCaps: text → audio only.</figcaption>
     </figure>
 
-    <h3>MSR-VTT, R@1</h3>
-    <div class="table-scroll reveal">
-      <table>
-        <thead><tr><th rowspan="2">Method</th><th colspan="2">T–V</th><th colspan="2">T–VA</th><th colspan="2">T–VAS</th></tr>
-        <tr><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th></tr></thead>
-        <tbody>
-          <tr><td>TRIANGLE*</td><td>–</td><td>–</td><td>50.5</td><td>49.7</td><td>–</td><td>–</td></tr>
-          <tr><td>PMRL*</td><td>51.3</td><td>49.6</td><td>50.9</td><td>51.0</td><td>54.3</td><td>52.9</td></tr>
-          <tr><td>GRAM*</td><td>51.9</td><td>48.7</td><td>52.0</td><td>49.3</td><td>51.8</td><td>50.1</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>52.6<span class="g">(+0.7)</span></td><td>54.5<span class="g">(+5.8)</span></td><td>54.0<span class="g">(+2.0)</span></td><td>55.8<span class="g">(+6.5)</span></td><td>55.8<span class="g">(+4.0)</span></td><td>58.1<span class="g">(+8.0)</span></td></tr>
-          <tr><td>HyperGRAM†</td><td>50.8</td><td>48.7</td><td>51.7</td><td>49.8</td><td>52.3</td><td>50.9</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>52.5<span class="g">(+1.7)</span></td><td>54.2<span class="g">(+5.5)</span></td><td>54.2<span class="g">(+2.5)</span></td><td>56.6<span class="g">(+6.8)</span></td><td>56.1<span class="g">(+3.8)</span></td><td>59.2<span class="g">(+8.3)</span></td></tr>
-        </tbody>
-      </table>
+    <div class="tabs reveal" id="restabs">
+      <div class="tabbar" role="tablist">
+        <button role="tab" aria-selected="true" data-t="t1">MSR-VTT</button>
+        <button role="tab" aria-selected="false" data-t="t2">DiDeMo · ActivityNet · VATEX</button>
+        <button role="tab" aria-selected="false" data-t="t3">AudioCaps · VGGSound-5K</button>
+      </div>
+      <div class="tabpanel" id="t1"><p class="tcap"><b>Table 1.</b> Zero-shot retrieval on MSR-VTT. HyVol is applied on top of GRAM and HyperGRAM.</p><div class="table-scroll"><table class="full">
+<thead><tr><th rowspan="3">Method</th><th colspan="4">T–V</th><th colspan="4">T–VA</th><th colspan="4">T–VAS</th></tr><tr><th colspan="2">T2V</th><th colspan="2">V2T</th><th colspan="2">T2V</th><th colspan="2">V2T</th><th colspan="2">T2V</th><th colspan="2">V2T</th></tr><tr><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th></tr></thead>
+<tbody>
+<tr><td>Norton<sup>§</sup></td><td>10.7</td><td>31.6</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>UMT<sup>§</sup></td><td>33.3</td><td>66.7</td><td>33.3</td><td>66.7</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>VideoCoCa<sup>§</sup></td><td>34.3</td><td>67.0</td><td>34.3</td><td>67.0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>HiTeA<sup>§</sup></td><td>34.4</td><td>69.9</td><td>46.8</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>ImageBind<sup>§</sup></td><td>36.8</td><td>70.0</td><td>36.8</td><td>70.0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>TVTSv2<sup>§</sup></td><td>38.2</td><td>73.2</td><td>38.2</td><td>73.2</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>UMT-L<sup>§</sup></td><td>40.7</td><td>71.8</td><td>40.7</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>InternVideo-L<sup>§</sup></td><td>40.7</td><td>–</td><td>39.6</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>OmniVL<sup>§</sup></td><td>42.0</td><td>73.0</td><td>34.6</td><td>66.6</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>ViCLIP<sup>§</sup></td><td>42.4</td><td>–</td><td>41.3</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>LanguageBind<sup>§</sup></td><td>44.8</td><td>78.7</td><td>40.9</td><td>75.7</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>mPLUG-2<sup>§</sup></td><td>47.1</td><td>79.0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>VideoPrism-b<sup>§</sup></td><td>51.4</td><td>–</td><td>50.2</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>VAST<sup>§</sup></td><td>–</td><td>–</td><td>–</td><td>–</td><td>49.3</td><td>80.0</td><td>43.7</td><td>77.1</td><td>50.7</td><td>74.4</td><td>49.0</td><td>76.2</td></tr>
+<tr class="gtop"><td>TRIANGLE<sup>⋆</sup></td><td>–</td><td>–</td><td>–</td><td>–</td><td>50.5</td><td>79.4</td><td>49.7</td><td>80.3</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>PMRL<sup>⋆</sup></td><td>51.3</td><td>81.3</td><td>49.6</td><td>81.1</td><td>50.9</td><td>81.1</td><td>51.0</td><td>80.3</td><td>54.3</td><td>79.5</td><td>52.9</td><td>79.4</td></tr>
+<tr><td>GRAM<sup>⋆</sup></td><td>51.9</td><td>82.4</td><td>48.7</td><td>80.7</td><td>52.0</td><td>82.0</td><td>49.3</td><td>80.7</td><td>51.8</td><td>81.9</td><td>50.1</td><td>80.3</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>52.6 <span class="g">(+0.7)</span></td><td>82.9 <span class="g">(+0.5)</span></td><td>54.5 <span class="g">(+5.8)</span></td><td>82.8 <span class="g">(+2.1)</span></td><td>54.0 <span class="g">(+2.0)</span></td><td>83.3 <span class="g">(+1.3)</span></td><td>55.8 <span class="g">(+6.5)</span></td><td>82.2 <span class="g">(+1.5)</span></td><td>55.8 <span class="g">(+4.0)</span></td><td>83.9 <span class="g">(+2.0)</span></td><td>58.1 <span class="g">(+8.0)</span></td><td>83.7 <span class="g">(+3.4)</span></td></tr>
+<tr><td>HyperGRAM<sup>†</sup></td><td>50.8</td><td>82.0</td><td>48.7</td><td>82.9</td><td>51.7</td><td>81.7</td><td>49.8</td><td>82.1</td><td>52.3</td><td>83.0</td><td>50.9</td><td>83.2</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>52.5 <span class="g">(+1.7)</span></td><td>82.9 <span class="g">(+0.9)</span></td><td>54.2 <span class="g">(+5.5)</span></td><td>83.9 <span class="g">(+1.0)</span></td><td>54.2 <span class="g">(+2.5)</span></td><td>83.5 <span class="g">(+1.8)</span></td><td>56.6 <span class="g">(+6.8)</span></td><td>83.9 <span class="g">(+1.8)</span></td><td>56.1 <span class="g">(+3.8)</span></td><td>83.8 <span class="g">(+0.8)</span></td><td>59.2 <span class="g">(+8.3)</span></td><td>84.7 <span class="g">(+1.5)</span></td></tr>
+</tbody></table></div></div>
+      <div class="tabpanel" id="t2" hidden><p class="tcap"><b>Table 2.</b> Zero-shot retrieval on DiDeMo, ActivityNet and VATEX.</p><div class="table-scroll"><table class="full">
+<thead><tr><th rowspan="3">Method</th><th rowspan="3">Modalities</th><th colspan="4">DiDeMo</th><th colspan="4">ActivityNet</th><th colspan="4">VATEX</th></tr><tr><th colspan="2">T2V</th><th colspan="2">V2T</th><th colspan="2">T2V</th><th colspan="2">V2T</th><th colspan="2">T2V</th><th colspan="2">V2T</th></tr><tr><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th><th>R@1</th><th>R@10</th></tr></thead>
+<tbody>
+<tr><td>UMT<sup>§</sup></td><td>T–V</td><td>34.0</td><td>68.7</td><td>34.0</td><td>68.7</td><td>31.9</td><td>72.0</td><td>31.9</td><td>72.0</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>VideoCoCa<sup>§</sup></td><td>T–V</td><td>–</td><td>–</td><td>–</td><td>–</td><td>34.5</td><td>76.6</td><td>34.5</td><td>76.6</td><td>53.2</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>HiTeA<sup>§</sup></td><td>T–V</td><td>43.2</td><td>79.0</td><td>56.5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>TVTSv2<sup>§</sup></td><td>T–V</td><td>34.6</td><td>71.5</td><td>34.6</td><td>71.5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>UMT-L<sup>§</sup></td><td>T–V</td><td>48.6</td><td>79.0</td><td>24.9</td><td>–</td><td>41.9</td><td>–</td><td>39.4</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>InternVideo-L<sup>§</sup></td><td>T–V</td><td>31.5</td><td>–</td><td>33.5</td><td>–</td><td>30.7</td><td>–</td><td>31.4</td><td>–</td><td>49.5</td><td>–</td><td>69.5</td><td>–</td></tr>
+<tr><td>OmniVL<sup>§</sup></td><td>T–V</td><td>40.6</td><td>74.3</td><td>33.3</td><td>68.5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>ViCLIP<sup>§</sup></td><td>T–V</td><td>18.4</td><td>–</td><td>27.9</td><td>–</td><td>15.1</td><td>–</td><td>24.0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>LanguageBind<sup>§</sup></td><td>T–V</td><td>39.9</td><td>74.6</td><td>39.8</td><td>76.2</td><td>41.0</td><td>80.0</td><td>39.1</td><td>81.1</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>mPLUG-2<sup>§</sup></td><td>T–V</td><td>45.7</td><td>71.1</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>VideoPrism-b<sup>§</sup></td><td>T–V</td><td>–</td><td>–</td><td>–</td><td>–</td><td>49.6</td><td>–</td><td>47.9</td><td>–</td><td>62.5</td><td>–</td><td>76.2</td><td>–</td></tr>
+<tr class="gtop"><td>PMRL<sup>⋆</sup></td><td>T–V</td><td>53.0</td><td>82.1</td><td>50.5</td><td>81.1</td><td>53.8</td><td>87.9</td><td>48.0</td><td>84.8</td><td>87.7</td><td>99.1</td><td>85.4</td><td>98.6</td></tr>
+<tr><td>GRAM<sup>⋆</sup></td><td>T–V</td><td>51.3</td><td>78.3</td><td>49.0</td><td>77.5</td><td>55.5</td><td>88.2</td><td>49.3</td><td>84.1</td><td>87.2</td><td>99.1</td><td>84.7</td><td>98.1</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–V</td><td>53.8 <span class="g">(+2.5)</span></td><td>78.5 <span class="g">(+0.2)</span></td><td>53.8 <span class="g">(+4.8)</span></td><td>78.4 <span class="g">(+0.9)</span></td><td>56.2 <span class="g">(+0.7)</span></td><td>88.6 <span class="g">(+0.4)</span></td><td>56.2 <span class="g">(+6.9)</span></td><td>85.2 <span class="g">(+1.1)</span></td><td>92.1 <span class="g">(+4.9)</span></td><td>99.1 <span class="g">(+0.0)</span></td><td>92.3 <span class="g">(+7.6)</span></td><td>98.1 <span class="g">(+0.0)</span></td></tr>
+<tr><td>HyperGRAM<sup>†</sup></td><td>T–V</td><td>50.0</td><td>77.5</td><td>50.7</td><td>78.1</td><td>56.1</td><td>88.4</td><td>50.5</td><td>87.9</td><td>88.4</td><td>99.1</td><td>86.3</td><td>97.6</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–V</td><td>53.6 <span class="g">(+3.6)</span></td><td>79.2 <span class="g">(+1.7)</span></td><td>53.8 <span class="g">(+3.1)</span></td><td>80.4 <span class="g">(+2.3)</span></td><td>56.7 <span class="g">(+0.6)</span></td><td>88.7 <span class="g">(+0.3)</span></td><td>55.8 <span class="g">(+5.3)</span></td><td>88.5 <span class="g">(+0.6)</span></td><td>92.6 <span class="g">(+4.2)</span></td><td>99.1 <span class="g">(+0.0)</span></td><td>92.4 <span class="g">(+6.1)</span></td><td>99.3 <span class="g">(+1.7)</span></td></tr>
+<tr class="gtop"><td>VAST<sup>§</sup></td><td>T–VA</td><td>49.5</td><td>76.9</td><td>48.2</td><td>78.6</td><td>51.4</td><td>83.6</td><td>46.8</td><td>77.4</td><td>80.0</td><td>95.7</td><td>77.1</td><td>95.2</td></tr>
+<tr><td>TRIANGLE<sup>⋆</sup></td><td>T–VA</td><td>51.0</td><td>75.5</td><td>49.4</td><td>79.2</td><td>56.0</td><td>83.8</td><td>52.3</td><td>87.2</td><td>88.9</td><td>99.8</td><td>86.5</td><td>99.1</td></tr>
+<tr><td>PMRL<sup>⋆</sup></td><td>T–VA</td><td>52.5</td><td>79.9</td><td>49.3</td><td>80.4</td><td>54.1</td><td>85.3</td><td>48.6</td><td>84.1</td><td>88.9</td><td>99.8</td><td>86.1</td><td>99.1</td></tr>
+<tr><td>GRAM<sup>⋆</sup></td><td>T–VA</td><td>50.6</td><td>77.7</td><td>49.0</td><td>76.8</td><td>56.4</td><td>87.7</td><td>49.7</td><td>84.3</td><td>88.4</td><td>99.1</td><td>86.5</td><td>98.4</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–VA</td><td>54.6 <span class="g">(+4.0)</span></td><td>77.9 <span class="g">(+0.2)</span></td><td>54.1 <span class="g">(+5.1)</span></td><td>78.8 <span class="g">(+2.0)</span></td><td>56.9 <span class="g">(+0.5)</span></td><td>87.9 <span class="g">(+0.2)</span></td><td>56.6 <span class="g">(+6.9)</span></td><td>84.8 <span class="g">(+0.5)</span></td><td>93.0 <span class="g">(+4.6)</span></td><td>99.3 <span class="g">(+0.2)</span></td><td>92.8 <span class="g">(+6.3)</span></td><td>98.4 <span class="g">(+0.0)</span></td></tr>
+<tr><td>HyperGRAM<sup>†</sup></td><td>T–VA</td><td>50.4</td><td>77.8</td><td>50.8</td><td>78.8</td><td>56.8</td><td>88.9</td><td>50.9</td><td>88.3</td><td>88.6</td><td>99.5</td><td>88.4</td><td>98.6</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–VA</td><td>54.2 <span class="g">(+3.8)</span></td><td>78.6 <span class="g">(+0.8)</span></td><td>54.7 <span class="g">(+3.9)</span></td><td>80.0 <span class="g">(+1.2)</span></td><td>57.8 <span class="g">(+1.0)</span></td><td>89.5 <span class="g">(+0.6)</span></td><td>56.4 <span class="g">(+5.5)</span></td><td>88.7 <span class="g">(+0.4)</span></td><td>93.0 <span class="g">(+4.4)</span></td><td>99.8 <span class="g">(+0.3)</span></td><td>92.9 <span class="g">(+4.5)</span></td><td>99.3 <span class="g">(+0.7)</span></td></tr>
+<tr class="gtop"><td>VAST<sup>§</sup></td><td>T–VAS</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>82.1</td><td>96.8</td><td>78.7</td><td>97.7</td></tr>
+<tr><td>PMRL<sup>⋆</sup></td><td>T–VAS</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>89.6</td><td>98.8</td><td>87.0</td><td>98.4</td></tr>
+<tr><td>GRAM<sup>⋆</sup></td><td>T–VAS</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>88.4</td><td>99.3</td><td>86.5</td><td>98.4</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–VAS</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>94.0 <span class="g">(+5.6)</span></td><td>100.0 <span class="g">(+0.7)</span></td><td>93.8 <span class="g">(+7.3)</span></td><td>98.8 <span class="g">(+0.4)</span></td></tr>
+<tr><td>HyperGRAM<sup>†</sup></td><td>T–VAS</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>89.8</td><td>99.5</td><td>87.8</td><td>98.6</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–VAS</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>93.3 <span class="g">(+3.5)</span></td><td>99.5 <span class="g">(+0.0)</span></td><td>93.9 <span class="g">(+6.1)</span></td><td>99.1 <span class="g">(+0.5)</span></td></tr>
+</tbody></table></div></div>
+      <div class="tabpanel" id="t3" hidden><p class="tcap"><b>Table 3.</b> Zero-shot audio retrieval on AudioCaps and audio–visual classification on VGGSound-5K.</p><div class="table-scroll"><table class="full">
+<thead><tr><th rowspan="3">Method</th><th rowspan="3">Modalities</th><th colspan="2">AudioCaps</th><th colspan="2">VGGSound-5K</th></tr><tr><th colspan="2">Retrieval</th><th colspan="2">Classification</th></tr><tr><th>R@1</th><th>R@10</th><th>Acc@1</th><th>Acc@10</th></tr></thead>
+<tbody>
+<tr class="secrow"><td colspan="6"><i>Audio-only and single-pair baselines</i></td></tr>
+<tr><td>AVFIC<sup>§</sup></td><td>T–A</td><td>8.7</td><td>37.7</td><td>–</td><td>–</td></tr>
+<tr><td>ImageBind<sup>§</sup></td><td>T–A</td><td>9.3</td><td>42.3</td><td>–</td><td>–</td></tr>
+<tr><td>LanguageBind<sup>§</sup></td><td>T–A</td><td>19.7</td><td>67.6</td><td>23.8</td><td>57.1</td></tr>
+<tr><td>VIP-ANT<sup>§</sup></td><td>T–A</td><td>27.7</td><td>37.7</td><td>–</td><td>–</td></tr>
+<tr><td>VAST<sup>§</sup></td><td>T–A</td><td>–</td><td>–</td><td>25.6</td><td>56.2</td></tr>
+<tr><td>LanguageBind<sup>§</sup></td><td>T–V</td><td>–</td><td>–</td><td>37.2</td><td>62.0</td></tr>
+<tr><td>VAST<sup>§</sup></td><td>T–V</td><td>–</td><td>–</td><td>38.7</td><td>72.8</td></tr>
+<tr class="secrow gtop"><td colspan="6"><i>Multimodal (audio + video) methods</i></td></tr>
+<tr><td>AVFIC<sup>§</sup></td><td>T–AV</td><td>10.6</td><td>45.2</td><td>–</td><td>–</td></tr>
+<tr><td>VAST<sup>§</sup></td><td>T–AV</td><td>32.1</td><td>65.4</td><td>39.6</td><td>74.5</td></tr>
+<tr class="gtop"><td>TRIANGLE<sup>⋆</sup></td><td>T–AV</td><td>37.4</td><td>71.9</td><td>45.1</td><td>81.5</td></tr>
+<tr><td>PMRL<sup>⋆</sup></td><td>T–AV</td><td>34.4</td><td>76.3</td><td>42.8</td><td>80.0</td></tr>
+<tr><td>GRAM<sup>⋆</sup></td><td>T–AV</td><td>33.4</td><td>74.4</td><td>41.0</td><td>77.8</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–AV</td><td>35.7 <span class="g">(+2.3)</span></td><td>74.9 <span class="g">(+0.5)</span></td><td>40.9 <span class="r">(-0.1)</span></td><td>77.7 <span class="r">(-0.1)</span></td></tr>
+<tr><td>HyperGRAM<sup>†</sup></td><td>T–AV</td><td>32.4</td><td>72.9</td><td>40.7</td><td>76.8</td></tr>
+<tr class="ours"><td>+ HyVol</td><td>T–AV</td><td>36.1 <span class="g">(+3.7)</span></td><td>76.8 <span class="g">(+3.9)</span></td><td>41.7 <span class="g">(+1.0)</span></td><td>76.6 <span class="r">(-0.2)</span></td></tr>
+</tbody></table></div></div>
+      <p class="tnote"><sup>§</sup> published numbers (reference only); <sup>⋆</sup> authors' released checkpoint, evaluated on our protocol; <sup>†</sup> trained from the authors' released code following their recipe. Green: gain from adding HyVol.</p>
     </div>
-
-    <h3>DiDeMo / ActivityNet / VATEX, R@1 (T–VA)</h3>
-    <div class="table-scroll reveal">
-      <table>
-        <thead><tr><th rowspan="2">Method</th><th colspan="2">DiDeMo</th><th colspan="2">ActivityNet</th><th colspan="2">VATEX</th></tr>
-        <tr><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th></tr></thead>
-        <tbody>
-          <tr><td>TRIANGLE*</td><td>51.0</td><td>49.4</td><td>56.0</td><td>52.3</td><td>88.9</td><td>86.5</td></tr>
-          <tr><td>PMRL*</td><td>52.5</td><td>49.3</td><td>54.1</td><td>48.6</td><td>88.9</td><td>86.1</td></tr>
-          <tr><td>GRAM*</td><td>50.6</td><td>49.0</td><td>56.4</td><td>49.7</td><td>88.4</td><td>86.5</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>54.6<span class="g">(+4.0)</span></td><td>54.1<span class="g">(+5.1)</span></td><td>56.9<span class="g">(+0.5)</span></td><td>56.6<span class="g">(+6.9)</span></td><td>93.0<span class="g">(+4.6)</span></td><td>92.8<span class="g">(+6.3)</span></td></tr>
-          <tr><td>HyperGRAM†</td><td>50.4</td><td>50.8</td><td>56.8</td><td>50.9</td><td>88.6</td><td>88.4</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>54.2<span class="g">(+3.8)</span></td><td>54.7<span class="g">(+3.9)</span></td><td>57.8<span class="g">(+1.0)</span></td><td>56.4<span class="g">(+5.5)</span></td><td>93.0<span class="g">(+4.4)</span></td><td>92.9<span class="g">(+4.5)</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">* released checkpoint, our protocol; † trained from released code. With video only (T–V), GRAM + HyVol reaches 92.3 V2T R@1 on VATEX (+7.6), the gain quoted in the abstract. <b>Audio:</b> AudioCaps text → audio R@1: GRAM 33.4 → 35.7, HyperGRAM 32.4 → 36.1. VGGSound-5K classification stays about the same.</p>
   </div>
 </section>
 
 <section id="missing">
   <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Missing modalities: the V2T gain stays positive</h2></div>
+    <div class="sec-head"><h2>Missing modalities: the V2T gain stays positive</h2></div>
     <p class="lead">One random view is removed from 0–90% of gallery clips, with the same masks for both models. The video → text gain over GRAM stays above zero in all 20 settings; text → video dips slightly below zero in four.</p>
-    <figure class="reveal">
+    <figure class="reveal fit">
       <img src="static/img/missing.png" alt="R@1 gain over GRAM as the share of gallery clips missing one modality grows from 0 to 90 percent, on MSR-VTT, DiDeMo, ActivityNet and VATEX.">
       <figcaption>R@1 gain over GRAM as more gallery clips lose one view.</figcaption>
     </figure>
+    <div class="reveal"><p class="tcap"><b>Table 4.</b> Retrieval under missing modalities (R@1). A fraction of gallery clips loses one randomly chosen view (same per-clip masks for both methods). MSR-VTT and VATEX use T–VAS; DiDeMo and ActivityNet (ANet) use T–VA.</p><div class="table-scroll"><table class="full">
+<thead><tr><th rowspan="2"></th><th rowspan="2">Method</th><th colspan="5">T → V</th><th class="gap"></th><th colspan="5">V → T</th></tr><tr><th>0%</th><th>25%</th><th>50%</th><th>75%</th><th>90%</th><th class="gap"></th><th>0%</th><th>25%</th><th>50%</th><th>75%</th><th>90%</th></tr></thead>
+<tbody>
+<tr><td>MSR-VTT</td><td>GRAM<sup>⋆</sup></td><td>51.8</td><td>49.2</td><td>44.0</td><td>41.4</td><td>39.5</td><td></td><td>50.1</td><td>46.5</td><td>42.4</td><td>38.1</td><td>36.4</td></tr>
+<tr><td></td><td>+ HyVol</td><td><b>55.8</b></td><td><b>52.7</b></td><td><b>47.2</b></td><td><b>41.6</b></td><td>39.3</td><td></td><td><b>58.1</b></td><td><b>54.1</b></td><td><b>48.0</b></td><td><b>42.6</b></td><td><b>39.4</b></td></tr>
+<tr><td></td><td><span class="g"><i>margin</i></span></td><td><span class="g">+4.0</span></td><td><span class="g">+3.5</span></td><td><span class="g">+3.2</span></td><td><span class="g">+0.2</span></td><td><span class="r">-0.2</span></td><td></td><td><span class="g">+8.0</span></td><td><span class="g">+7.6</span></td><td><span class="g">+5.6</span></td><td><span class="g">+4.5</span></td><td><span class="g">+3.0</span></td></tr>
+<tr class="gtop"><td>DiDeMo</td><td>GRAM<sup>⋆</sup></td><td>50.6</td><td>45.5</td><td>40.6</td><td>36.6</td><td>33.5</td><td></td><td>49.0</td><td>42.5</td><td>36.7</td><td>32.1</td><td>28.6</td></tr>
+<tr><td></td><td>+ HyVol</td><td><b>54.6</b></td><td><b>47.5</b></td><td><b>42.4</b></td><td><b>38.1</b></td><td><b>35.2</b></td><td></td><td><b>54.1</b></td><td><b>47.5</b></td><td><b>41.1</b></td><td><b>36.1</b></td><td><b>31.2</b></td></tr>
+<tr><td></td><td><span class="g"><i>margin</i></span></td><td><span class="g">+4.0</span></td><td><span class="g">+2.0</span></td><td><span class="g">+1.8</span></td><td><span class="g">+1.5</span></td><td><span class="g">+1.7</span></td><td></td><td><span class="g">+5.1</span></td><td><span class="g">+5.0</span></td><td><span class="g">+4.4</span></td><td><span class="g">+4.0</span></td><td><span class="g">+2.6</span></td></tr>
+<tr class="gtop"><td>ANet</td><td>GRAM<sup>⋆</sup></td><td>56.4</td><td>50.4</td><td>44.4</td><td>38.1</td><td>34.2</td><td></td><td>49.7</td><td>43.9</td><td>38.4</td><td>31.7</td><td>28.2</td></tr>
+<tr><td></td><td>+ HyVol</td><td><b>56.9</b></td><td>49.0</td><td>43.5</td><td>37.8</td><td>34.2</td><td></td><td><b>56.6</b></td><td><b>48.5</b></td><td><b>41.6</b></td><td><b>32.9</b></td><td><b>29.0</b></td></tr>
+<tr><td></td><td><span class="g"><i>margin</i></span></td><td><span class="g">+0.5</span></td><td><span class="r">-1.4</span></td><td><span class="r">-0.9</span></td><td><span class="r">-0.3</span></td><td>±0.0</td><td></td><td><span class="g">+6.9</span></td><td><span class="g">+4.6</span></td><td><span class="g">+3.2</span></td><td><span class="g">+1.2</span></td><td><span class="g">+0.8</span></td></tr>
+<tr class="gtop"><td>VATEX</td><td>GRAM<sup>⋆</sup></td><td>88.4</td><td>80.7</td><td>74.5</td><td>67.7</td><td>64.5</td><td></td><td>86.5</td><td>79.1</td><td>73.5</td><td>67.3</td><td>64.0</td></tr>
+<tr><td></td><td>+ HyVol</td><td><b>94.0</b></td><td><b>85.8</b></td><td><b>78.0</b></td><td><b>70.8</b></td><td><b>66.4</b></td><td></td><td><b>93.8</b></td><td><b>84.9</b></td><td><b>77.3</b></td><td><b>69.8</b></td><td><b>65.2</b></td></tr>
+<tr><td></td><td><span class="g"><i>margin</i></span></td><td><span class="g">+5.6</span></td><td><span class="g">+5.1</span></td><td><span class="g">+3.5</span></td><td><span class="g">+3.1</span></td><td><span class="g">+1.9</span></td><td></td><td><span class="g">+7.3</span></td><td><span class="g">+5.8</span></td><td><span class="g">+3.8</span></td><td><span class="g">+2.5</span></td><td><span class="g">+1.2</span></td></tr>
+</tbody></table></div></div>
   </div>
 </section>
 
-<section id="topk">
+<section id="topk" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Neighbourhood size: <i>k</i> = 12 is best on average</h2></div>
+    <div class="sec-head"><h2>Neighbourhood size: <i>k</i> = 12 is best on average</h2></div>
     <p class="lead">Too few neighbours share little; too many bring in unrelated clips. From <i>k</i> = 4 to 12, V2T R@1 rises by up to 8.3 points (ActivityNet); <i>k</i> = 16 brings no further gain on average.</p>
-    <figure class="reveal">
+    <figure class="reveal fit">
       <img src="static/img/topk.png" alt="Change in R@1 relative to k = 4 for k = 4, 8, 12 and 16, for text to video and video to text.">
       <figcaption>R@1 change relative to <i>k</i> = 4 (HyVol on GRAM).</figcaption>
     </figure>
@@ -192,7 +260,7 @@
 
 <section id="poster">
   <div class="wrap">
-    <div class="sec-head"><span class="num">06</span><h2>Poster</h2></div>
+    <div class="sec-head"><h2>Poster</h2></div>
     <figure class="reveal">
       <a href="static/pdf/HyVol_WACV2027_poster.pdf" target="_blank" rel="noopener"><img src="static/img/poster_preview.png" alt="HyVol WACV 2027 poster"></a>
       <figcaption>Click to open the full poster (PDF).</figcaption>
@@ -200,9 +268,9 @@
   </div>
 </section>
 
-<section id="bibtex">
+<section id="bibtex" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">§</span><h2>BibTeX</h2></div>
+    <div class="sec-head"><h2>BibTeX</h2></div>
     <div class="bibtex reveal">
       <button onclick="copyBib(this)">Copy</button>
 <pre><code>@inproceedings{nag2027hyvol,
@@ -219,7 +287,7 @@
 
 <section id="ack">
   <div class="wrap">
-    <div class="sec-head"><span class="num">§</span><h2>Acknowledgements</h2></div>
+    <div class="sec-head"><h2>Acknowledgements</h2></div>
     <div class="two" style="grid-template-columns:1fr auto">
       <ul class="ack">
         <li>This work was supported by the European Union's Horizon Europe research and innovation programme under the Marie Skłodowska-Curie grant agreement No. 101205348 (CASPER).</li>
@@ -244,6 +312,9 @@
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 function copyBib(b){const t=b.parentElement.querySelector('code').innerText.trim();navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1600)})}
+</script>
+<script>
+{const tb=document.getElementById('restabs');if(tb){const bs=tb.querySelectorAll('[role=tab]');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>{x.setAttribute('aria-selected',x===b);document.getElementById(x.dataset.t).hidden=x!==b})}))}}
 </script>
 </body>
 </html>
