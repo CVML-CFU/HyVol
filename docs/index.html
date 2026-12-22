@@ -19,6 +19,7 @@
     <a class="brand" href="#top"><span class="mark">HV</span> HyVol</a>
     <nav class="navlinks">
       <a href="#abstract">Abstract</a>
+      <a href="#problem">Motivation</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#poster">Poster</a>
@@ -40,8 +41,8 @@
       <img src="static/img/logo_wacv.png" alt="WACV 2027">
     </div>
     <div class="action-row">
-      <a class="btn primary disabled" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z M14 2v6h6"/></svg> Paper (soon)
+      <a class="btn primary" href="https://arxiv.org/abs/2609.15320">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z M14 2v6h6"/></svg> Paper (arXiv)
       </a>
       <a class="btn" href="https://github.com/CVML-CFU/HyVol" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg> Code
@@ -55,7 +56,7 @@
 
 <section style="padding-top:0">
   <div class="wrap">
-    <figure class="reveal">
+    <figure class="reveal teaser">
       <img src="static/img/hypergraph.png" alt="Clips 1 to 3 share a caption theme and are joined by two semantic hyperedges; clip 4 is unrelated and has no link. Each clip's video, audio and subtitle form a document hyperedge; clip 2 has noisy audio and clip 3 has no subtitles.">
       <figcaption><b>HyVol in one picture.</b> Each clip's views (video, audio, subtitle) are the nodes. A <b>document hyperedge</b> joins the views of one clip; a <b>semantic hyperedge</b> joins clips whose captions are mutual top-<i>k</i> neighbours. Captions only choose the neighbours and are not nodes. A missing view simply has no node.</figcaption>
     </figure>
@@ -84,17 +85,24 @@
 
 <section id="problem">
   <div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2>Volume scores look at one clip at a time</h2></div>
+    <div class="sec-head"><span class="num">01</span><h2>Motivation: same event, but each clip is scored alone</h2></div>
     <div class="two">
       <div class="reveal">
-        <p>GRAM and HyperGRAM score a caption against all views of a clip at once: the caption and the view embeddings span a volume, and a small volume means strong alignment. This captures higher-order agreement <i>inside</i> a clip.</p>
-        <p>But the score is <b>candidate-local</b>: the score of clip <i>j</i> depends only on the caption and clip <i>j</i>'s own views. Related clips of the same event act only as negatives, and a clip with a noisy or missing view must be learned from what it has left.</p>
-        <p><b>Our question:</b> during training, for every clip, can its own views help each other, and can it also learn from related clips?</p>
+        <p>GRAM and HyperGRAM score a caption against all views of a clip at once. Think of each view as an arrow: if the arrows point in different directions, the volume they span is large and the alignment is weak; after training they point the same way and the volume is small.</p>
+        <p>This captures agreement <i>inside</i> a clip. But the score is <b>candidate-local</b>: the score of a clip depends only on the caption and that clip's own views.</p>
       </div>
       <figure class="reveal">
         <img src="static/img/gram.png" alt="Weak alignment gives a large volume; after training, strong alignment gives a small volume.">
-        <figcaption>Weak alignment → large volume; strong alignment → small volume.</figcaption>
+        <figcaption>After training, the views of a clip point the same way and the volume shrinks.</figcaption>
       </figure>
+    </div>
+    <figure class="reveal">
+      <img src="static/img/motivation.png" alt="One caption, a man explains how to tune a guitar, matches three clips. Clip 1 has all views, clip 2 has noisy audio, clip 3 has no subtitles. Training pushes the clips apart and each is scored alone.">
+      <figcaption>Three clips show the same event with the same caption. Clip 2 has noisy audio and clip 3 has no subtitles.</figcaption>
+    </figure>
+    <div class="reveal">
+      <p>Here GRAM, like earlier models, scores each clip alone, with only its own views. A noisy or missing view therefore hurts the score, and related clips cannot help each other: in training they are only pushed apart as negatives.</p>
+      <p class="question"><b>Our questions (in training):</b> for every clip, even with noisy or missing views, can its <b>own views</b> help each other? And can it also learn from <b>related clips</b>?</p>
     </div>
   </div>
 </section>
@@ -134,9 +142,9 @@
           <tr><td>TRIANGLE*</td><td>–</td><td>–</td><td>50.5</td><td>49.7</td><td>–</td><td>–</td></tr>
           <tr><td>PMRL*</td><td>51.3</td><td>49.6</td><td>50.9</td><td>51.0</td><td>54.3</td><td>52.9</td></tr>
           <tr><td>GRAM*</td><td>51.9</td><td>48.7</td><td>52.0</td><td>49.3</td><td>51.8</td><td>50.1</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>52.6<span class="g">+0.7</span></td><td>54.5<span class="g">+5.8</span></td><td>54.0<span class="g">+2.0</span></td><td>55.8<span class="g">+6.5</span></td><td>55.8<span class="g">+4.0</span></td><td>58.1<span class="g">+8.0</span></td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>52.6<span class="g">(+0.7)</span></td><td>54.5<span class="g">(+5.8)</span></td><td>54.0<span class="g">(+2.0)</span></td><td>55.8<span class="g">(+6.5)</span></td><td>55.8<span class="g">(+4.0)</span></td><td>58.1<span class="g">(+8.0)</span></td></tr>
           <tr><td>HyperGRAM†</td><td>50.8</td><td>48.7</td><td>51.7</td><td>49.8</td><td>52.3</td><td>50.9</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>52.5<span class="g">+1.7</span></td><td>54.2<span class="g">+5.5</span></td><td>54.2<span class="g">+2.5</span></td><td>56.6<span class="g">+6.8</span></td><td>56.1<span class="g">+3.8</span></td><td>59.2<span class="g">+8.3</span></td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>52.5<span class="g">(+1.7)</span></td><td>54.2<span class="g">(+5.5)</span></td><td>54.2<span class="g">(+2.5)</span></td><td>56.6<span class="g">(+6.8)</span></td><td>56.1<span class="g">(+3.8)</span></td><td>59.2<span class="g">(+8.3)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -150,9 +158,9 @@
           <tr><td>TRIANGLE*</td><td>51.0</td><td>49.4</td><td>56.0</td><td>52.3</td><td>88.9</td><td>86.5</td></tr>
           <tr><td>PMRL*</td><td>52.5</td><td>49.3</td><td>54.1</td><td>48.6</td><td>88.9</td><td>86.1</td></tr>
           <tr><td>GRAM*</td><td>50.6</td><td>49.0</td><td>56.4</td><td>49.7</td><td>88.4</td><td>86.5</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>54.6<span class="g">+4.0</span></td><td>54.1<span class="g">+5.1</span></td><td>56.9<span class="g">+0.5</span></td><td>56.6<span class="g">+6.9</span></td><td>93.0<span class="g">+4.6</span></td><td>92.8<span class="g">+6.3</span></td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>54.6<span class="g">(+4.0)</span></td><td>54.1<span class="g">(+5.1)</span></td><td>56.9<span class="g">(+0.5)</span></td><td>56.6<span class="g">(+6.9)</span></td><td>93.0<span class="g">(+4.6)</span></td><td>92.8<span class="g">(+6.3)</span></td></tr>
           <tr><td>HyperGRAM†</td><td>50.4</td><td>50.8</td><td>56.8</td><td>50.9</td><td>88.6</td><td>88.4</td></tr>
-          <tr class="ours"><td>+ HyVol</td><td>54.2<span class="g">+3.8</span></td><td>54.7<span class="g">+3.9</span></td><td>57.8<span class="g">+1.0</span></td><td>56.4<span class="g">+5.5</span></td><td>93.0<span class="g">+4.4</span></td><td>92.9<span class="g">+4.5</span></td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>54.2<span class="g">(+3.8)</span></td><td>54.7<span class="g">(+3.9)</span></td><td>57.8<span class="g">(+1.0)</span></td><td>56.4<span class="g">(+5.5)</span></td><td>93.0<span class="g">(+4.4)</span></td><td>92.9<span class="g">(+4.5)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -201,7 +209,9 @@
   title     = {Hypergraph-Regularized Gramian Volumes for Multimodal Retrieval},
   author    = {Nag, Anindya and Mehrish, Ambuj and Vascon, Sebastiano},
   booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
-  year      = {2027}
+  year      = {2027},
+  eprint    = {2609.15320},
+  archivePrefix = {arXiv}
 }</code></pre>
     </div>
   </div>
