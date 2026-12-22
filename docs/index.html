@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyVol — Hypergraph-Regularized Gramian Volumes for Multimodal Retrieval (WACV 2027)</title>
+<meta name="claude:search" content="Project page for a WACV 2027 paper on hypergraph-regularized Gramian volumes for multimodal video, audio and subtitle retrieval. Readers see the abstract, method figure, result tables and charts, poster, and BibTeX. Looks like an academic research project website.">
+<meta name="description" content="HyVol: a training-time hypergraph that shares information within each clip and across related clips before the Gramian-volume loss. WACV 2027.">
+<meta property="og:title" content="HyVol: Hypergraph-Regularized Gramian Volumes for Multimodal Retrieval">
+<meta property="og:description" content="A training-time hypergraph for volume-based multimodal retrieval. WACV 2027.">
+<meta property="og:image" content="static/img/hypergraph.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231f5fa8'/%3E%3Ctext x='16' y='21' font-size='13' fill='white' text-anchor='middle' font-family='monospace' font-weight='700'%3EHV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">HV</span> HyVol</a>
+    <nav class="navlinks">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#poster">Poster</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="venue">WACV 2027</div>
+    <h1><span class="short">HyVol:</span> Hypergraph-Regularized Gramian Volumes for Multimodal Retrieval</h1>
+    <p class="authors"><b>Anindya Nag</b> &nbsp;·&nbsp; <b>Ambuj Mehrish</b> &nbsp;·&nbsp; <b>Sebastiano Vascon</b></p>
+    <p class="affil">Department of Environmental Science, Informatics and Statistics, Ca' Foscari University of Venice, Italy</p>
+    <p class="affil"><span class="mono">{anindya.nag, ambuj.mehrish, sebastiano.vascon}@unive.it</span></p>
+    <div class="logos">
+      <img src="static/img/logo_cvml.png" alt="CVML Lab">
+      <img src="static/img/logo_unive.png" alt="Ca' Foscari University of Venice">
+      <img src="static/img/logo_wacv.png" alt="WACV 2027">
+    </div>
+    <div class="action-row">
+      <a class="btn primary disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z M14 2v6h6"/></svg> Paper (soon)
+      </a>
+      <a class="btn" href="https://github.com/CVML-CFU/HyVol" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg> Code
+      </a>
+      <a class="btn" href="static/pdf/HyVol_WACV2027_poster.pdf" target="_blank" rel="noopener">Poster</a>
+      <a class="btn" href="static/pdf/HyVol_WACV2027_slides.pdf" target="_blank" rel="noopener">Slides</a>
+      <a class="btn" href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <figure class="reveal">
+      <img src="static/img/hypergraph.png" alt="Clips 1 to 3 share a caption theme and are joined by two semantic hyperedges; clip 4 is unrelated and has no link. Each clip's video, audio and subtitle form a document hyperedge; clip 2 has noisy audio and clip 3 has no subtitles.">
+      <figcaption><b>HyVol in one picture.</b> Each clip's views (video, audio, subtitle) are the nodes. A <b>document hyperedge</b> joins the views of one clip; a <b>semantic hyperedge</b> joins clips whose captions are mutual top-<i>k</i> neighbours. Captions only choose the neighbours and are not nodes. A missing view simply has no node.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">§</span><h2>Abstract</h2></div>
+    <div class="card abstract reveal">
+      <p>Volume-based multimodal retrieval jointly scores a text query with a candidate's video, audio, and subtitle embeddings. While this approach captures higher-order within-candidate alignment, the score remains candidate-local, and semantically related training samples primarily serve as contrastive negatives. This work introduces Hypergraph-Regularized Gramian Volumes (<b>HyVol</b>), a training-time module that incorporates these semantic relations prior to evaluating the original volume loss. Document hyperedges connect the observed modalities of each candidate, whereas semantic hyperedges link candidates whose detached captions are mutual top-<i>k</i> neighbors. A shallow gated hypergraph network applies residual corrections to the modality embeddings. Presence masks exclude unavailable streams from message passing, and identity padding preserves the determinant of the observed Gram submatrix without feature imputation. As refinement operates on embeddings rather than scores, the same construction applies to both GRAM and HyperGRAM. We remove the hypergraph after training, leaving the backbone-only architecture, original scoring function, and retrieval cost unchanged. We train both backbones on a 150K-clip subset of VAST-27M and evaluate zero-shot performance on six benchmarks. Under the paired protocol, HyVol improves R@1 across all five retrieval benchmarks, with video-to-text gains reaching +8.3 on MSR-VTT and +7.6 on VATEX. Under missing-modality masking, the V2T margin remains positive in all experimental settings, although the T2V margin becomes slightly negative in four.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi reveal"><div class="n">+8.3</div><div class="l">largest R@1 gain<br>(MSR-VTT, video → text)</div></div>
+      <div class="kpi reveal"><div class="n">5 / 5</div><div class="l">retrieval benchmarks improve<br>with both backbones</div></div>
+      <div class="kpi reveal"><div class="n">20 / 20</div><div class="l">missing-modality settings<br>with a positive V2T gain</div></div>
+      <div class="kpi reveal"><div class="n">0</div><div class="l">extra cost at test time<br>(hypergraph removed)</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>Volume scores look at one clip at a time</h2></div>
+    <div class="two">
+      <div class="reveal">
+        <p>GRAM and HyperGRAM score a caption against all views of a clip at once: the caption and the view embeddings span a volume, and a small volume means strong alignment. This captures higher-order agreement <i>inside</i> a clip.</p>
+        <p>But the score is <b>candidate-local</b>: the score of clip <i>j</i> depends only on the caption and clip <i>j</i>'s own views. Related clips of the same event act only as negatives, and a clip with a noisy or missing view must be learned from what it has left.</p>
+        <p><b>Our question:</b> during training, for every clip, can its own views help each other, and can it also learn from related clips?</p>
+      </div>
+      <figure class="reveal">
+        <img src="static/img/gram.png" alt="Weak alignment gives a large volume; after training, strong alignment gives a small volume.">
+        <figcaption>Weak alignment → large volume; strong alignment → small volume.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>A hypergraph used only during training</h2></div>
+    <p class="lead">HyVol shares information within a clip and across related clips before the volume loss, then disappears at test time.</p>
+    <div class="steps">
+      <div class="step reveal"><h3><span class="tag doc"></span>Document edges</h3><p>Join the observed views of one clip. Absent views are left unconnected.</p></div>
+      <div class="step reveal"><h3><span class="tag sem"></span>Semantic edges</h3><p>Join clips whose detached captions are mutual top-<i>k</i> neighbours (<i>k</i> = 12).</p></div>
+      <div class="step reveal"><h3><span class="tag gate"></span>Gated refinement</h3><p>Two vertex → edge → vertex layers add a gated residual correction to each embedding.</p></div>
+      <div class="step reveal"><h3><span class="tag free"></span>Removed after training</h3><p>Same encoders, same score, same retrieval cost. No imputation of missing views.</p></div>
+    </div>
+    <figure class="reveal">
+      <img src="static/img/method.png" alt="HyVol architecture: encoders and projections per view, a batch hypergraph over candidate modalities built from caption queries, gated hypergraph refinement, and the Gramian volume loss.">
+      <figcaption><b>Overview.</b> Caption features (stop-gradient) build semantic hyperedges; gated hypergraph refinement corrects the view embeddings; the original Gramian-volume loss is applied to the refined embeddings. The same construction works for GRAM and HyperGRAM.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Zero-shot results: R@1 rises on all five retrieval benchmarks</h2></div>
+    <p class="lead">Both backbones are trained on a 150K-clip subset of VAST-27M with identical encoders, data and schedule, with and without HyVol.</p>
+    <figure class="reveal">
+      <img src="static/img/gains.png" alt="Bar charts of R@1 gains over GRAM and HyperGRAM on MSR-VTT, DiDeMo, ActivityNet, VATEX and AudioCaps; every bar is positive.">
+      <figcaption>R@1 gain (points) from adding HyVol to each backbone. AudioCaps: text → audio only.</figcaption>
+    </figure>
+
+    <h3>MSR-VTT, R@1</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead><tr><th rowspan="2">Method</th><th colspan="2">T–V</th><th colspan="2">T–VA</th><th colspan="2">T–VAS</th></tr>
+        <tr><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th></tr></thead>
+        <tbody>
+          <tr><td>TRIANGLE*</td><td>–</td><td>–</td><td>50.5</td><td>49.7</td><td>–</td><td>–</td></tr>
+          <tr><td>PMRL*</td><td>51.3</td><td>49.6</td><td>50.9</td><td>51.0</td><td>54.3</td><td>52.9</td></tr>
+          <tr><td>GRAM*</td><td>51.9</td><td>48.7</td><td>52.0</td><td>49.3</td><td>51.8</td><td>50.1</td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>52.6<span class="g">+0.7</span></td><td>54.5<span class="g">+5.8</span></td><td>54.0<span class="g">+2.0</span></td><td>55.8<span class="g">+6.5</span></td><td>55.8<span class="g">+4.0</span></td><td>58.1<span class="g">+8.0</span></td></tr>
+          <tr><td>HyperGRAM†</td><td>50.8</td><td>48.7</td><td>51.7</td><td>49.8</td><td>52.3</td><td>50.9</td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>52.5<span class="g">+1.7</span></td><td>54.2<span class="g">+5.5</span></td><td>54.2<span class="g">+2.5</span></td><td>56.6<span class="g">+6.8</span></td><td>56.1<span class="g">+3.8</span></td><td>59.2<span class="g">+8.3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>DiDeMo / ActivityNet / VATEX, R@1 (T–VA)</h3>
+    <div class="table-scroll reveal">
+      <table>
+        <thead><tr><th rowspan="2">Method</th><th colspan="2">DiDeMo</th><th colspan="2">ActivityNet</th><th colspan="2">VATEX</th></tr>
+        <tr><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th><th>T2V</th><th>V2T</th></tr></thead>
+        <tbody>
+          <tr><td>TRIANGLE*</td><td>51.0</td><td>49.4</td><td>56.0</td><td>52.3</td><td>88.9</td><td>86.5</td></tr>
+          <tr><td>PMRL*</td><td>52.5</td><td>49.3</td><td>54.1</td><td>48.6</td><td>88.9</td><td>86.1</td></tr>
+          <tr><td>GRAM*</td><td>50.6</td><td>49.0</td><td>56.4</td><td>49.7</td><td>88.4</td><td>86.5</td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>54.6<span class="g">+4.0</span></td><td>54.1<span class="g">+5.1</span></td><td>56.9<span class="g">+0.5</span></td><td>56.6<span class="g">+6.9</span></td><td>93.0<span class="g">+4.6</span></td><td>92.8<span class="g">+6.3</span></td></tr>
+          <tr><td>HyperGRAM†</td><td>50.4</td><td>50.8</td><td>56.8</td><td>50.9</td><td>88.6</td><td>88.4</td></tr>
+          <tr class="ours"><td>+ HyVol</td><td>54.2<span class="g">+3.8</span></td><td>54.7<span class="g">+3.9</span></td><td>57.8<span class="g">+1.0</span></td><td>56.4<span class="g">+5.5</span></td><td>93.0<span class="g">+4.4</span></td><td>92.9<span class="g">+4.5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">* released checkpoint, our protocol; † trained from released code. With video only (T–V), GRAM + HyVol reaches 92.3 V2T R@1 on VATEX (+7.6), the gain quoted in the abstract. <b>Audio:</b> AudioCaps text → audio R@1: GRAM 33.4 → 35.7, HyperGRAM 32.4 → 36.1. VGGSound-5K classification stays about the same.</p>
+  </div>
+</section>
+
+<section id="missing">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Missing modalities: the V2T gain stays positive</h2></div>
+    <p class="lead">One random view is removed from 0–90% of gallery clips, with the same masks for both models. The video → text gain over GRAM stays above zero in all 20 settings; text → video dips slightly below zero in four.</p>
+    <figure class="reveal">
+      <img src="static/img/missing.png" alt="R@1 gain over GRAM as the share of gallery clips missing one modality grows from 0 to 90 percent, on MSR-VTT, DiDeMo, ActivityNet and VATEX.">
+      <figcaption>R@1 gain over GRAM as more gallery clips lose one view.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="topk">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Neighbourhood size: <i>k</i> = 12 is best on average</h2></div>
+    <p class="lead">Too few neighbours share little; too many bring in unrelated clips. From <i>k</i> = 4 to 12, V2T R@1 rises by up to 8.3 points (ActivityNet); <i>k</i> = 16 brings no further gain on average.</p>
+    <figure class="reveal">
+      <img src="static/img/topk.png" alt="Change in R@1 relative to k = 4 for k = 4, 8, 12 and 16, for text to video and video to text.">
+      <figcaption>R@1 change relative to <i>k</i> = 4 (HyVol on GRAM).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="poster">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">06</span><h2>Poster</h2></div>
+    <figure class="reveal">
+      <a href="static/pdf/HyVol_WACV2027_poster.pdf" target="_blank" rel="noopener"><img src="static/img/poster_preview.png" alt="HyVol WACV 2027 poster"></a>
+      <figcaption>Click to open the full poster (PDF).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">§</span><h2>BibTeX</h2></div>
+    <div class="bibtex reveal">
+      <button onclick="copyBib(this)">Copy</button>
+<pre><code>@inproceedings{nag2027hyvol,
+  title     = {Hypergraph-Regularized Gramian Volumes for Multimodal Retrieval},
+  author    = {Nag, Anindya and Mehrish, Ambuj and Vascon, Sebastiano},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="ack">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">§</span><h2>Acknowledgements</h2></div>
+    <div class="two" style="grid-template-columns:1fr auto">
+      <ul class="ack">
+        <li>This work was supported by the European Union's Horizon Europe research and innovation programme under the Marie Skłodowska-Curie grant agreement No. 101205348 (CASPER).</li>
+        <li>This work was supported by the DoE 2023-2027 (MUR, AIS.DIP.ECCELLENZA2023_27.FF project).</li>
+        <li>We acknowledge the EuroHPC Joint Undertaking for awarding this project access to the EuroHPC supercomputer LEONARDO, hosted by CINECA (Italy) and the LEONARDO consortium, through the EuroHPC AI Factories "AI for Science and Collaborative EU Projects" Access call (proposal No. EHPC-AIF-2026SC01-041).</li>
+        <li>This work was supported in part by the high-performance computing infrastructure developed under the project "CONVECS", funded by the PR Veneto FESR 2021-2027 program, Priority 1 – Specific Objective 1.1 – Action 1.1.2.</li>
+        <li>We further acknowledge the CINECA award under the ISCRA initiative (Class C projects IsCd5-CASPER-A and IsCd5_GMEG), for the availability of high-performance computing resources and support.</li>
+      </ul>
+      <div class="logos" style="flex-direction:column;gap:14px">
+        <img src="static/img/logo_eu.png" alt="Funded by the European Union" style="height:60px">
+        <img src="static/img/logo_msca.png" alt="Marie Skłodowska-Curie Actions" style="height:60px">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">HyVol · WACV 2027 · CVML Lab, Ca' Foscari University of Venice · <a href="https://github.com/CVML-CFU/HyVol">github.com/CVML-CFU/HyVol</a></div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function copyBib(b){const t=b.parentElement.querySelector('code').innerText.trim();navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=o,1600)})}
+</script>
+</body>
+</html>
