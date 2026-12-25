@@ -22,7 +22,6 @@
       <a href="#problem">Motivation</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
-      <a href="#poster">Poster</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
   </div>
@@ -108,6 +107,10 @@
     <p class="lead">HyVol shares information within a clip and across related clips before the volume loss, then disappears at test time.</p>
     <figure class="reveal fit hg">
       <img src="static/img/hypergraph.png" alt="Clips 1 to 3 share a caption theme and are joined by two semantic hyperedges; clip 4 is unrelated and has no link. Each clip's video, audio and subtitle form a document hyperedge; clip 2 has noisy audio and clip 3 has no subtitles.">
+    </figure>
+    <figure class="reveal fit hg hgm">
+      <img src="static/img/hypergraph_matrix.png" alt="The same four clips in matrix form: (1) caption similarity C = TTᵀ, (2) top-k per row S with k = 2, (3) mutual picks N = S ⊙ Sᵀ, (4) the incidence matrix H = [H_doc ‖ H_sem] with document and semantic edges; clip 3's missing subtitle is an empty row.">
+      <figcaption>The same four clips in matrix form: caption similarity <i>C</i>, top-<i>k</i> per row, mutual picks, and the incidence matrix <i>H</i> = [<i>H</i><sub>doc</sub> ‖ <i>H</i><sub>sem</sub>]. A missing view is simply an empty row.</figcaption>
     </figure>
     <div class="steps">
       <div class="step reveal"><h3><span class="tag doc"></span>Document edges</h3><p>Join the observed views of one clip. Absent views are left unconnected.</p></div>
@@ -254,16 +257,6 @@
     <figure class="reveal fit">
       <img src="static/img/topk.png" alt="Change in R@1 relative to k = 4 for k = 4, 8, 12 and 16, for text to video and video to text.">
       <figcaption>R@1 change relative to <i>k</i> = 4 (HyVol on GRAM).</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="poster">
-  <div class="wrap">
-    <div class="sec-head"><h2>Poster</h2></div>
-    <figure class="reveal">
-      <a href="static/pdf/HyVol_WACV2027_poster.pdf" target="_blank" rel="noopener"><img src="static/img/poster_preview.png" alt="HyVol WACV 2027 poster"></a>
-      <figcaption>Click to open the full poster (PDF).</figcaption>
     </figure>
   </div>
 </section>

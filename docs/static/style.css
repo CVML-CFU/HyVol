@@ -290,3 +290,6 @@ section .reveal>.table-scroll{width:fit-content;max-width:100%;margin-left:auto;
 :root{--maxw:1200px}
 section>.wrap>figure.fit:has(img[src*="motivation"]){max-width:820px}
 section>.wrap>figure.fit:has(img[src*="missing"]){max-width:680px}
+
+/* hypergraph matrix figure */
+section>.wrap>figure.fit.hg.hgm{max-width:900px;margin-top:28px}
